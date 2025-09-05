@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tides Information - Your Local Tide Times</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-water"></i> Tides Information</h1>
+            <p class="subtitle">Your local tide times and coastal information</p>
+        </header>
+
+        <main>
+            <!-- Loading Screen -->
+            <div id="loading" class="loading-screen">
+                <div class="spinner"></div>
+                <p>Getting your location and tide information...</p>
+            </div>
+
+            <!-- Main Content -->
+            <div id="main-content" class="main-content hidden">
+                <!-- Location, Time, and Map Section -->
+                <section class="location-time-map-section">
+                    <div class="wireframe-container">
+                        <div class="left-column">
+                            <div class="location-card wireframe">
+                                <h2><i class="fas fa-map-marker-alt"></i> <span id="coast-name">Loading...</span></h2>
+                                <p class="location-details" id="location-details">Getting location...</p>
+                                <div class="coordinates">
+                                    <span>Lat: <span id="latitude">-</span></span>
+                                    <span>Lng: <span id="longitude">-</span></span>
+                                </div>
+                            </div>
+                            
+                            <div class="current-time wireframe">
+                                <h3><i class="fas fa-clock"></i> Current Time</h3>
+                                <div class="time-display" id="current-time">--:--:--</div>
+                                <div class="timezone" id="timezone">Loading timezone...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="location-map-card wireframe">
+                            <h3><i class="fas fa-map"></i> Location Map</h3>
+                            <div id="location-map" class="location-mini-map"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tide Information -->
+                <section class="tides-section">
+                    <h3><i class="fas fa-chart-line"></i> Tide Information</h3>
+                    
+                    <div class="tide-cards">
+                        <div class="tide-card high-tide">
+                            <div class="tide-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="tide-info">
+                                <h4>Next High Tide</h4>
+                                <div class="tide-time" id="high-tide-time">--:--</div>
+                                <div class="tide-height" id="high-tide-height">-- m</div>
+                                <div class="time-until" id="time-until-high">--</div>
+                            </div>
+                        </div>
+
+                        <div class="tide-card low-tide">
+                            <div class="tide-icon">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="tide-info">
+                                <h4>Next Low Tide</h4>
+                                <div class="tide-time" id="low-tide-time">--:--</div>
+                                <div class="tide-height" id="low-tide-height">-- m</div>
+                                <div class="time-until" id="time-until-low">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tide Timeline -->
+                <section class="timeline-section">
+                    <h3><i class="fas fa-timeline"></i> 24-Hour Tide Timeline</h3>
+                    <div class="timeline-container">
+                        <canvas id="tide-chart" width="800" height="200"></canvas>
+                    </div>
+                </section>
+
+                <!-- Novel Features -->
+                <section class="features-section">
+                    <h3><i class="fas fa-star"></i> Smart Features</h3>
+                    
+                    <div class="feature-cards">
+                        <div class="feature-card">
+                            <h4><i class="fas fa-fish"></i> Best Fishing Times</h4>
+                            <p id="fishing-info">Calculating optimal fishing times...</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4><i class="fas fa-sun"></i> Sunrise/Sunset</h4>
+                            <p id="sun-info">Loading sun times...</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4><i class="fas fa-umbrella-beach"></i> Beach Activity</h4>
+                            <p id="beach-info">Analyzing beach conditions...</p>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- Controls -->
+                <section class="controls-section">
+                    <button id="refresh-btn" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                    <button id="clear-storage-btn" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear Saved Location
+                    </button>
+                </section>
+            </div>
+
+            <!-- Error Screen -->
+            <div id="error-screen" class="error-screen hidden">
+                <div class="error-content">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>Unable to get your location</h2>
+                    <p id="error-message">Please enable location services and try again.</p>
+                    <button id="retry-btn" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Tides Information App. Data provided by WorldTides API.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
